@@ -7,10 +7,10 @@
 > across every workflow see
 > [`docs/ci/workflow-status.md`](../docs/ci/workflow-status.md).
 
-- **Report baseline:** `98a9a81de`
-- **Workflows analyzed:** 91
+- **Report baseline:** `6d4277fcc`
+- **Workflows analyzed:** 96
 - **Overall score:** **100/100** (grade **A**)
-- **Findings:** 3
+- **Findings:** 6
 
 ---
 
@@ -27,9 +27,9 @@
 
 ## Headline counts
 
-- Non-local action references: **556/556 pinned**
-- Checkout occurrences: **121/121 safe**
-- Non-exempt jobs: **139**
+- Non-local action references: **603/603 pinned**
+- Checkout occurrences: **131/131 safe**
+- Non-exempt jobs: **152**
 - Jobs missing harden-runner as step 0: **0**
 - Jobs without explicit permissions: **0**
 
@@ -37,9 +37,12 @@
 
 | Severity | Area | File/job | Finding |
 |---|---|---|---|
-| HIGH | scanner-runtime | osv-scanner.yml | latest completed run failure on 2026-12-14 (branch=main, event=schedule, run #49290005754) |
+| HIGH | scanner-runtime | container-security.yml | this scanner's job in release-gate.yml concluded failure on 2026-12-28 (branch=main, event=schedule, run #52207048386) |
+| HIGH | scanner-runtime | osv-scanner.yml | latest completed run failure on 2026-12-28 (branch=main, event=schedule, run #52297157756) |
 | MEDIUM | scanner-runtime | checkov-scan.yml | no qualifying run on main in the query window (gated by checkov.yml); an idle scanner is not coverage |
+| MEDIUM | scanner-runtime | checkov.yml | no successful run in the query window (newest run 2026-12-28, skipped) (gated by release-gate.yml) |
 | MEDIUM | scanner-runtime | nuclei.yml | no qualifying run on main in the query window; an idle scanner is not coverage |
+| MEDIUM | scanner-runtime | osv-scanner.yml | no successful run in the query window (newest run 2026-12-28, failure) |
 
 ## Security-scanner coverage
 
@@ -73,28 +76,28 @@ count as coverage for its category._
 
 | Workflow | Latest | Last run | Recent runs (newest first) | Note |
 |---|---|---|---|---|
-| `bandit.yml` | PASS | 2026-12-14 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
-| `bearer.yml` | PASS | 2026-12-18 | PASS PASS PASS PASS PASS | — |
+| `bandit.yml` | PASS | 2026-12-28 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
+| `bearer.yml` | PASS | 2026-12-29 | PASS PASS FAIL PASS PASS | — |
 | `checkov-scan.yml` | NO RUNS | — | — | gated by `checkov.yml` (this scanner's own jobs); no qualifying run on `main` in the query window |
-| `checkov.yml` | SKIPPED | 2026-12-14 | SKIPPED SKIPPED SKIPPED SKIPPED PASS | gated by `release-gate.yml` (this scanner's own jobs) |
-| `codeql.yml` | RUNNING | 2026-12-18 | RUNNING RUNNING RUNNING RUNNING PASS | in flight — previous run PASS |
-| `container-security.yml` | PASS | 2026-12-14 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
-| `devskim.yml` | PASS | 2026-12-18 | PASS PASS PASS PASS PASS | — |
-| `dockle.yml` | PASS | 2026-12-15 | PASS PASS PASS PASS PASS | — |
-| `gitleaks-main.yml` | PASS | 2026-12-14 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
-| `gitleaks.yml` | PASS | 2026-12-18 | PASS PASS PASS PASS PASS | — |
-| `grype.yml` | PASS | 2026-12-14 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
-| `hadolint.yml` | PASS | 2026-12-15 | PASS PASS PASS PASS PASS | — |
-| `npm-audit.yml` | PASS | 2026-12-14 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
+| `checkov.yml` | SKIPPED | 2026-12-28 | SKIPPED SKIPPED SKIPPED SKIPPED SKIPPED | gated by `release-gate.yml` (this scanner's own jobs); no successful run in the query window (newest run 2026-12-28, skipped) |
+| `codeql.yml` | RUNNING | 2026-12-30 | RUNNING PASS PASS PASS PASS | in flight — previous run PASS |
+| `container-security.yml` | FAIL | 2026-12-28 | FAIL PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs); latest run did not pass — see Actions tab |
+| `devskim.yml` | PASS | 2026-12-29 | PASS PASS PASS PASS PASS | — |
+| `dockle.yml` | PASS | 2026-12-29 | PASS PASS PASS PASS PASS | — |
+| `gitleaks-main.yml` | PASS | 2026-12-28 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
+| `gitleaks.yml` | PASS | 2026-12-30 | PASS PASS PASS PASS PASS | — |
+| `grype.yml` | PASS | 2026-12-28 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
+| `hadolint.yml` | PASS | 2026-12-29 | PASS PASS PASS PASS PASS | — |
+| `npm-audit.yml` | PASS | 2026-12-28 | PASS PASS PASS PASS FAIL | gated by `release-gate.yml` (this scanner's own jobs) |
 | `nuclei.yml` | NO RUNS | — | — | no qualifying run on `main` in the query window |
-| `ossf-scorecard.yml` | RUNNING | 2026-12-18 | RUNNING RUNNING RUNNING PASS PASS | in flight — previous run PASS |
-| `osv-scanner-scheduled.yml` | RUNNING | 2026-12-18 | RUNNING RUNNING RUNNING RUNNING PASS | in flight — previous run PASS |
-| `osv-scanner.yml` | FAIL | 2026-12-14 | FAIL FAIL PASS PASS | latest run did not pass — see Actions tab |
-| `owasp-zap-scan.yml` | PASS | 2026-12-14 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
-| `retirejs.yml` | PASS | 2026-12-14 | PASS PASS PASS PASS PASS | — |
-| `sbom.yml` | PASS | 2026-12-16 | PASS PASS PASS PASS PASS | — |
-| `semgrep.yml` | PASS | 2026-12-14 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
-| `zizmor-security.yml` | PASS | 2026-12-14 | PASS PASS PASS PASS PASS | — |
+| `ossf-scorecard.yml` | PASS | 2026-12-30 | PASS PASS PASS PASS PASS | — |
+| `osv-scanner-scheduled.yml` | PASS | 2026-12-30 | PASS FAIL FAIL FAIL FAIL | — |
+| `osv-scanner.yml` | FAIL | 2026-12-28 | FAIL FAIL FAIL FAIL FAIL | no successful run in the query window (newest run 2026-12-28, failure); latest run did not pass — see Actions tab |
+| `owasp-zap-scan.yml` | PASS | 2026-12-28 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
+| `retirejs.yml` | PASS | 2026-12-28 | PASS PASS PASS PASS PASS | — |
+| `sbom.yml` | PASS | 2026-12-23 | PASS PASS PASS PASS PASS | — |
+| `semgrep.yml` | PASS | 2026-12-28 | PASS PASS PASS PASS PASS | gated by `release-gate.yml` (this scanner's own jobs) |
+| `zizmor-security.yml` | PASS | 2026-12-28 | PASS PASS PASS PASS PASS | — |
 
 _`NO RUNS` means no qualifying default-branch run was found — absence of evidence, not a healthy scanner._
 
@@ -107,16 +110,16 @@ _`NO RUNS` means no qualifying default-branch run was found — absence of evide
 
 | Commit | Date | Author | Subject |
 |---|---|---|---|
-| `98a9a81de` | 2026-12-18 | LearningCircuit | ci: give full pytest runs time to finish all three passes (#11332) |
-| `c121d82d3` | 2026-12-18 | LearningCircuit | Pin the dependency updater to a compatible PDM lock format (#10653) |
-| `14cfeb2c1` | 2026-12-18 | LearningCircuit | ci: start Dependabot selection from the requested dependency review (#11263) |
-| `898bce294` | 2026-12-18 | LearningCircuit | Smoke test the PR server and check changed dependencies offline (#11297) |
-| `4d149d2af` | 2026-12-18 | LearningCircuit | ci: cache verified tools and recover release downloads (#8521) |
-| `6862f6bef` | 2026-12-18 | LearningCircuit | ci: limit PR tests to affected files and run browser suites only for releases (#11044) |
-| `1d54e3b02` | 2026-12-18 | LearningCircuit | Check tracked text files for merge conflict markers (#10371) |
-| `de49ed26a` | 2026-12-17 | LearningCircuit | feat(auto-research): resumable research waves, living reports and research directions (#4448) |
-| `62ddb1baf` | 2026-12-17 | LearningCircuit | ci: alert on overdue PyPI releases (#10925) |
-| `7cf13778c` | 2026-12-16 | LearningCircuit | ci: validate action manifests and async sleeps (#11024) |
+| `6d4277fcc` | 2026-12-29 | LearningCircuit | Skip optional application version checks for standalone Syft and Grype (#12318) |
+| `3c573a4d0` | 2026-12-29 | LearningCircuit | Skip the optional Checkov package update lookup in CI (#12310) |
+| `9e139ea31` | 2026-12-29 | LearningCircuit | Welcome contributors on each PR until their first merge (#12313) |
+| `8b335d537` | 2026-12-29 | LearningCircuit | ci(codeql): run security-extended queries and analyze workflow files (#8406) |
+| `1390814f5` | 2026-12-29 | LearningCircuit | fix(release): keep the summary and real contributors in release notes (#8384) |
+| `62167fd60` | 2026-12-28 | LearningCircuit | ci: compare native release image hardening with BLint (#9718) |
+| `3eecd72bf` | 2026-12-28 | LearningCircuit | ci: compare release wheel with two clean rebuilds (#9717) |
+| `bd1def239` | 2026-12-28 | LearningCircuit | docs: explain licensing rules for third-party code and assets (#11669) |
+| `a34d90047` | 2026-12-28 | LearningCircuit | Post a PR comment when the owner applies squash-email-pending (#12257) |
+| `2013bb9c1` | 2026-12-28 | LearningCircuit | Turn off Semgrep metrics and version checks across CI scans and rule tests (#12284) |
 
 ---
 
